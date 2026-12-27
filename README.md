@@ -104,7 +104,7 @@ The comparison demonstrates that different classification algorithms can perform
 
 ## Author
 
-Sumayya Suleiman
+Sumayya Suleiman.
 
 ## License
 
