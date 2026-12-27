@@ -1,210 +1,111 @@
-# European Housing Cost Overburden Prediction Using Decision Tree
+# European Housing Cost Overburden Prediction Using Machine Learning
 
 ## Project Overview
 
-This project applies a Machine Learning Decision Tree Classification algorithm to the European Housing Cost Overburden dataset.
+This project applies supervised machine learning classification techniques to the European Housing Cost Overburden dataset. The objective is to predict whether housing-cost overburden is classified as **High** or **Low** based on demographic and socioeconomic characteristics.
 
-The goal is to predict whether a housing-cost overburden observation is classified as **High** or **Low** based on country, poverty status, age group, sex, and year.
+Five machine learning models were implemented, trained and evaluated using Python and Scikit-learn.
 
 ## Problem Statement
 
-The objective is to develop a Decision Tree Classifier that predicts whether the housing-cost overburden rate is **High** or **Low**.
+Housing affordability is an important social and economic issue across Europe. This project explores how machine learning can classify housing-cost overburden levels using available demographic and socioeconomic information.
 
-For this assignment:
+The target variable was created from `overburden_rate_pct` using the following project-specific threshold:
 
-```text
-overburden_rate_pct >= 10  -> High
-overburden_rate_pct < 10   -> Low
-```
+- **High:** 10% or above
+- **Low:** Below 10%
 
-The threshold of 10% is a project-specific choice used to convert the numerical target into two classification categories.
+This threshold is an assumption for this assignment, not an official universal definition.
 
 ## Dataset
 
-The project uses the **European Housing Cost Overburden** dataset.
+The project uses the European Housing Cost Overburden dataset.
 
-The provided dataset contains 45,789 observations and 16 original columns.
+Main features used:
 
-Important columns include:
+- Country
+- Poverty status
+- Age group
+- Sex
+- Year
 
-| Column | Description |
-|---|---|
-| `country` | Country |
-| `poverty_status` | Poverty status |
-| `age_group` | Age group |
-| `sex` | Sex |
-| `year` | Year of observation |
-| `overburden_rate_pct` | Housing-cost overburden rate |
-| `flag` | Data quality/status flag |
+Target variable: Housing-cost overburden level (High/Low).
 
-## Machine Learning Approach
+## Machine Learning Models
 
-**Algorithm:** Decision Tree Classifier
+Five classification algorithms were implemented:
 
-### Input Features
+1. Decision Tree Classifier
+2. Random Forest Classifier
+3. Logistic Regression
+4. K-Nearest Neighbours (KNN)
+5. Support Vector Machine (SVM)
 
-- `country`
-- `poverty_status`
-- `age_group`
-- `sex`
-- `year`
+## Methodology
 
-### Target Variable
+The project follows these main steps:
 
-`overburden_level`
+1. Import the required Python libraries.
+2. Load and inspect the dataset.
+3. Prepare the target variable.
+4. Select relevant input features.
+5. Preprocess categorical variables using One-Hot Encoding.
+6. Split the data into training and testing sets.
+7. Train the five classification models.
+8. Generate predictions.
+9. Evaluate the models using accuracy, precision, recall and F1-score.
+10. Compare model performance and draw conclusions.
 
-## Machine Learning Workflow
+An 80/20 train-test split was used, with a random state of 42.
 
-```text
-Dataset
-   ↓
-Data Loading
-   ↓
-Data Inspection
-   ↓
-Create Target Variable
-   ↓
-Select Features
-   ↓
-Encode Categorical Variables
-   ↓
-Train/Test Split
-   ↓
-Decision Tree Training
-   ↓
-Prediction
-   ↓
-Model Evaluation
-   ↓
-Feature Importance
-   ↓
-Decision Tree Visualization
-   ↓
-Prediction on New Data
-```
+## Results
+
+The following accuracy scores were obtained:
+
+| Model | Accuracy |
+|---|---:|
+| Decision Tree | 85.09% |
+| Random Forest | 84.69% |
+| Logistic Regression | 89.43% |
+| KNN | 89.22% |
+| SVM | 51.42% |
+
+Logistic Regression achieved the highest accuracy (89.43%), followed closely by KNN (89.22%).
 
 ## Technologies Used
 
 - Python
 - Pandas
+- NumPy
 - Matplotlib
 - Scikit-learn
-- Jupyter Notebook / Google Colab / VS Code
+- Kaggle Notebooks
+- GitHub
 
-## Installation
+## Repository Contents
 
-```bash
-pip install pandas matplotlib scikit-learn
-```
-
-## Project Structure
-
-```text
-european-housing-cost-decision-tree/
-│
-├── data/
-│   └── european_housing_cost_overburden.csv
-│
-├── decision_tree.py
-├── README.md
-├── LICENSE
-└── .gitignore
-```
+- `European_Housing_ML.ipynb` — Completed notebook containing the five machine learning models, evaluation and comparison.
+- `README.md` — Project documentation.
+- `LICENSE` — MIT License.
+- `european_housing_cost_overburden.csv` — Dataset, subject to its redistribution licence.
 
 ## How to Run
 
-1. Clone or download the repository.
-2. Install Python and the required libraries.
-3. Place the dataset in the `data/` folder.
-4. Run:
+1. Download or clone this repository.
+2. Open the notebook using Kaggle or Jupyter Notebook.
+3. Ensure the dataset is available at the path specified in the notebook.
+4. Run the notebook cells in order.
 
-```bash
-python decision_tree.py
-```
+## Conclusion
 
-The program loads the data, creates the target variable, preprocesses categorical variables, trains the Decision Tree, evaluates the model, displays feature importance, visualizes the tree, and makes a prediction for new data.
+The results show that Logistic Regression performed best among the five tested models based on accuracy, achieving 89.43%. KNN also performed strongly, while the SVM model achieved substantially lower accuracy.
 
-## Model Evaluation
-
-The model is evaluated using:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Classification report
-
-The project also generates a feature-importance graph and a Decision Tree visualization.
-
-## Decision Tree
-
-The model uses:
-
-```python
-DecisionTreeClassifier(
-    max_depth=5,
-    random_state=42
-)
-```
-
-The maximum depth is limited to keep the tree easier to interpret and reduce the risk of overfitting.
-
-## Feature Importance
-
-Feature importance is calculated to identify which encoded variables contributed most to the Decision Tree's predictions.
-
-## Example Prediction
-
-The project includes an example prediction using:
-
-```text
-Country: Germany
-Poverty Status: Above 60%
-Age Group: Total
-Sex: Females
-Year: 2024
-```
-
-The model predicts whether the observation is classified as **High** or **Low** and also provides prediction probabilities.
-
-## Important Note
-
-This is an educational machine learning project.
-
-The 10% High/Low threshold is chosen specifically for this assignment and should not be interpreted as an official definition of housing-cost overburden.
-
-Possible future improvements include:
-
-- Cross-validation
-- Hyperparameter tuning
-- Comparing multiple ML algorithms
-- Handling class imbalance
-- Using a time-aware train/test strategy
-- Comparing classification with regression using the original `overburden_rate_pct`
-
-## Learning Objectives
-
-This project demonstrates how to:
-
-1. Load a CSV dataset using Pandas.
-2. Inspect and understand a dataset.
-3. Create a target variable.
-4. Select machine learning features.
-5. Encode categorical variables.
-6. Split data into training and testing sets.
-7. Train a Decision Tree Classifier.
-8. Make predictions.
-9. Evaluate a classification model.
-10. Analyze feature importance.
-11. Visualize a Decision Tree.
-12. Make predictions on new observations.
+The comparison demonstrates that different classification algorithms can perform differently on the same dataset. Further work could explore hyperparameter tuning, class balancing and more robust validation strategies.
 
 ## Author
 
-**Your Name**
-
-GitHub: `https://github.com/YOUR-USERNAME`
+Sumayya Suleiman
 
 ## License
 
-This project is licensed under the MIT License. See the `LICENSE` file for more information.
+This project is licensed under the MIT License. See the `LICENSE` file for details.
